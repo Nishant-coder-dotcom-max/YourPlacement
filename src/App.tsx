@@ -1,0 +1,21 @@
+import type { ReactNode } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Footer } from './components/layout/Footer'
+import { Header } from './components/layout/Header'
+import { AuthProvider } from './features/auth/AuthProvider'
+import { ProtectedRoute } from './features/auth/ProtectedRoute'
+import { BatchDetailPage } from './pages/BatchDetailPage'
+import { BatchesPage } from './pages/BatchesPage'
+import { CompaniesPage } from './pages/CompaniesPage'
+import { CompanyDetailPage } from './pages/CompanyDetailPage'
+import { CodingSolvedPage } from './pages/CodingSolvedPage'
+import { DashboardPage } from './pages/DashboardPage'
+import { LandingPage } from './pages/LandingPage'
+import { LoginPage } from './pages/LoginPage'
+import { MyBatchesPage } from './pages/MyBatchesPage'
+import { ProfilePage } from './pages/ProfilePage'
+import { RegisterPage } from './pages/RegisterPage'
+import { TopicPage } from './pages/TopicPage'
+function PublicLayout({ children }: { children: ReactNode }) { return <div className="min-h-screen"><Header />{children}<Footer /></div> }
+function App() { return <BrowserRouter><AuthProvider><Routes><Route path="/" element={<PublicLayout><LandingPage /></PublicLayout>} /><Route path="/login" element={<LoginPage />} /><Route path="/register" element={<RegisterPage />} /><Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} /><Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} /><Route path="/batches" element={<ProtectedRoute><BatchesPage /></ProtectedRoute>} /><Route path="/my-batches" element={<ProtectedRoute><MyBatchesPage /></ProtectedRoute>} /><Route path="/batches/:batchId" element={<ProtectedRoute><BatchDetailPage /></ProtectedRoute>} /><Route path="/batches/:batchId/topics/:topicId" element={<ProtectedRoute><TopicPage /></ProtectedRoute>} /><Route path="/coding-solved" element={<ProtectedRoute><CodingSolvedPage /></ProtectedRoute>} /><Route path="/companies" element={<ProtectedRoute><CompaniesPage /></ProtectedRoute>} /><Route path="/companies/:companyId" element={<ProtectedRoute><CompanyDetailPage /></ProtectedRoute>} /><Route path="*" element={<PublicLayout><LandingPage /></PublicLayout>} /></Routes></AuthProvider></BrowserRouter> }
+export default App

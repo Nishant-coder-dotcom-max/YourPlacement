@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom'
+export function Footer() { return <footer className="border-t border-slate-100"><div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-sm text-muted sm:flex-row sm:items-center sm:justify-between lg:px-8"><Link to="/" className="font-semibold text-ink">PlacementGuide</Link><p>© 2026 PlacementGuide. Built for focused preparation.</p></div></footer> }

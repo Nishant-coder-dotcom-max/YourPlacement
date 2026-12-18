@@ -1,0 +1,1 @@
+export function ProgressBar({ value }: { value: number }) { const safeValue = Math.min(100, Math.max(0, value)); return <div className="h-2 overflow-hidden rounded-full bg-slate-100" aria-label={`${Math.round(safeValue)}% complete`}><div className="h-full rounded-full bg-brand transition-all" style={{ width: `${safeValue}%` }} /></div> }

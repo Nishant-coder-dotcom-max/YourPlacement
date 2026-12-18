@@ -1,0 +1,3 @@
+import type { InputHTMLAttributes } from 'react'
+type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string }
+export function TextField({ label, hint, id, className = '', ...props }: TextFieldProps) { const inputId = id ?? label.toLowerCase().replaceAll(' ', '-'); return <label className="block"><span className="text-sm font-semibold text-ink">{label}</span><input id={inputId} className={`mt-2 block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-slate-400 focus:border-brand focus:ring-3 focus:ring-blue-100 ${className}`} {...props} />{hint && <span className="mt-1.5 block text-xs text-muted">{hint}</span>}</label> }
