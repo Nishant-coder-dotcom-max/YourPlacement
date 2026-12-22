@@ -1,0 +1,187 @@
+# Upgrade workspace inventory · 22 December 2026
+
+Git porcelain against d440d2b, including files present before the interruption. M is modified and ?? is untracked. Paths are relative to the repository. No staged commit, push or deployment. Build outputs, package cache, local configuration, credentials and machine receipts are excluded. The private ignored import preview `supabase/seeds/arena-review-v2.json` was generated locally with the review utility. Do not publish it.
+
+## Files written or refreshed in the continuation
+
+Includes the prior untracked files edited during this pass and updated Chrome screenshots.
+
+- ` M .gitignore`
+- ` M PROJECT_STATUS.md`
+- ` M README.md`
+- ` M src/pages/CompanyDetailPage.tsx`
+- ` M tests/browser.test.mjs`
+- ` M vite.config.ts`
+- `?? AI_INTERVIEW_SETUP.md`
+- `?? AI_INTERVIEW_STATUS.md`
+- `?? AI_INTERVIEW_TEST_REPORT.md`
+- `?? ARENA_BENCHMARK.md`
+- `?? CODING_ARENA_DEPLOYMENT.md`
+- `?? COMPANY_RESEARCH.md`
+- `?? ENGINEERING_REPORT.md`
+- `?? IMPLEMENTATION_CHECKLIST.md`
+- `?? LAUNCH_READINESS.md`
+- `?? RUN_YOURPLACEMENT.md`
+- `?? docs/UPGRADE_SQL.md`
+- `?? docs/verification/builder-1366.png`
+- `?? docs/verification/coding-1366.png`
+- `?? docs/verification/coding-360.png`
+- `?? docs/verification/coding-768.png`
+- `?? docs/verification/interview.png`
+- `?? docs/verification/question-1366.png`
+- `?? docs/verification/question-360.png`
+- `?? docs/verification/question-768.png`
+- `?? docs/verification/report-1366.png`
+- `?? docs/verification/resume.png`
+- `?? docs/verification/roadmap-1366.png`
+- `?? docs/verification/roadmap-360.png`
+- `?? docs/verification/roadmap-768.png`
+- `?? src/features/arena/Arena.tsx`
+- `?? src/features/interviews/Interviews.tsx`
+- `?? src/features/interviews/audio.ts`
+- `?? src/features/simulations/Builder.tsx`
+- `?? src/features/simulations/Challenge.tsx`
+- `?? src/features/simulations/Player.tsx`
+- `?? supabase/migrations/20261221010000_simulations.sql`
+- `?? supabase/migrations/20261222010000_enrollment_clock.sql`
+- `?? supabase/verification/upgrade_inventory.sql`
+- `?? supabase/verification/upgrade_postflight.sql`
+- `?? supabase/verification/upgrade_preflight.sql`
+- `?? tests/interviews.test.mjs`
+- `?? tests/pilot-native.mjs`
+- `?? tests/simulation-browser.test.mjs`
+- `?? tests/simulations.test.mjs`
+- `?? workers/coding/review-drafts.mjs`
+- `?? workers/interviews/gemini.mjs`
+- `?? workers/interviews/panel.mjs`
+- `?? workers/interviews/server.mjs`
+- `?? workers/interviews/session.mjs`
+- `?? docs/UPGRADE_FILES.md`
+
+## Other inherited working-tree changes
+
+- ` M .env.example`
+- ` M index.html`
+- ` M package-lock.json`
+- ` M package.json`
+- ` M public/favicon.svg`
+- ` M src/App.tsx`
+- ` M src/components/auth/AuthLayout.tsx`
+- ` M src/components/dashboard/DashboardCard.tsx`
+- ` M src/components/dashboard/EmptyState.tsx`
+- ` M src/components/layout/Footer.tsx`
+- ` M src/components/layout/Header.tsx`
+- ` M src/components/layout/StudentNav.tsx`
+- ` M src/components/ui/Button.tsx`
+- ` M src/components/ui/TextField.tsx`
+- ` M src/features/admin/AdminApp.tsx`
+- ` M src/features/admin/AssessmentBuilder.tsx`
+- ` M src/features/admin/Records.tsx`
+- ` M src/features/admin/resources.ts`
+- ` M src/features/auth/destination.ts`
+- ` M src/features/coding/CodingPractice.tsx`
+- ` M src/features/interviews/contracts.ts`
+- ` M src/index.css`
+- ` M src/pages/AssessmentsPage.tsx`
+- ` M src/pages/BatchDetailPage.tsx`
+- ` M src/pages/BatchesPage.tsx`
+- ` M src/pages/CompaniesPage.tsx`
+- ` M src/pages/DashboardPage.tsx`
+- ` M src/pages/LandingPage.tsx`
+- ` M src/pages/ProfilePage.tsx`
+- ` M src/pages/TopicPage.tsx`
+- ` M supabase/migrations/20261115240000_assessment_builder.sql`
+- ` M supabase/verification/admin_migration_inventory.sql`
+- ` M tests/database.test.mjs`
+- ` M tests/supabase-live.test.mjs`
+- ` M tests/unit.test.mjs`
+- ` M workers/coding/sandbox.mjs`
+- `?? .gitattributes`
+- `?? CODING_ARENA_ARCHITECTURE.md`
+- `?? CODING_ARENA_SETUP.md`
+- `?? CODING_ARENA_TEST_REPORT.md`
+- `?? COMMUNICATION_STUDIO_SETUP.md`
+- `?? ENTERPRISE_ARCHITECTURE.md`
+- `?? MEMBERSHIP_ARCHITECTURE.md`
+- `?? PAYMENT_SETUP.md`
+- `?? PLAN_ROLLOUT.md`
+- `?? docs/verification/arena-fixture.png`
+- `?? docs/verification/arena.png`
+- `?? public/brand/footer-social.svg`
+- `?? public/brand/wordmark-dark.svg`
+- `?? public/brand/wordmark-light.svg`
+- `?? public/interview-pcm.js`
+- `?? src/components/layout/Brand.tsx`
+- `?? src/components/layout/LearningNav.tsx`
+- `?? src/components/layout/brand.css`
+- `?? src/components/layout/useExitGuard.ts`
+- `?? src/features/Prompt.tsx`
+- `?? src/features/admin/PlanMatrix.tsx`
+- `?? src/features/admin/SamplePicker.tsx`
+- `?? src/features/admin/StudioImport.tsx`
+- `?? src/features/admin/management.ts`
+- `?? src/features/arena/Admin.tsx`
+- `?? src/features/arena/Editor.tsx`
+- `?? src/features/arena/Results.tsx`
+- `?? src/features/arena/Validation.tsx`
+- `?? src/features/arena/api.ts`
+- `?? src/features/arena/arena.css`
+- `?? src/features/arena/referenceChecks.ts`
+- `?? src/features/interviews/Admin.tsx`
+- `?? src/features/interviews/History.tsx`
+- `?? src/features/interviews/Panel.tsx`
+- `?? src/features/interviews/Setup.tsx`
+- `?? src/features/interviews/panel.css`
+- `?? src/features/interviews/resume.worker.ts`
+- `?? src/features/membership/AccessNotice.tsx`
+- `?? src/features/membership/ActivityHistory.tsx`
+- `?? src/features/membership/Enrollment.tsx`
+- `?? src/features/membership/Payments.tsx`
+- `?? src/features/membership/Plans.tsx`
+- `?? src/features/membership/access.ts`
+- `?? src/features/simulations/api.ts`
+- `?? src/features/studio/Audio.tsx`
+- `?? src/features/studio/Studio.tsx`
+- `?? src/features/studio/feedback.ts`
+- `?? src/pages/landing.css`
+- `?? start-arena.sh`
+- `?? supabase/migrations/20261115250000_company_preparation.sql`
+- `?? supabase/migrations/20261218010000_interview_pilot.sql`
+- `?? supabase/migrations/20261219010000_arena.sql`
+- `?? supabase/migrations/20261219020000_arena_reference_validation.sql`
+- `?? supabase/migrations/20261219030000_arena_settings_where.sql`
+- `?? supabase/migrations/20261219040000_arena_workspace.sql`
+- `?? supabase/migrations/20261220010000_curriculum.sql`
+- `?? supabase/migrations/20261220020000_studio.sql`
+- `?? supabase/migrations/20261220030000_access.sql`
+- `?? supabase/migrations/20261220040000_integrations.sql`
+- `?? supabase/migrations/20261220050000_management.sql`
+- `?? supabase/migrations/20261220060000_payments.sql`
+- `?? supabase/migrations/20261220070000_plan_enrollment.sql`
+- `?? supabase/seeds/arena.json`
+- `?? supabase/seeds/company_preparation_review.sql`
+- `?? supabase/verification/arena_preflight.sql`
+- `?? supabase/verification/arena_verify.sql`
+- `?? supabase/verification/assessment_company_preflight.sql`
+- `?? supabase/verification/enrollment_preflight.sql`
+- `?? supabase/verification/enrollment_verify.sql`
+- `?? supabase/verification/pilot_preflight.sql`
+- `?? supabase/verification/pilot_verify.sql`
+- `?? supabase/verification/simulations_verify.sql`
+- `?? tests/arena-admin.test.mjs`
+- `?? tests/arena-benchmark.mjs`
+- `?? tests/arena-flow.mjs`
+- `?? tests/arena-stages.mjs`
+- `?? tests/arena.test.mjs`
+- `?? tests/enrollment.test.mjs`
+- `?? tests/fictional-pdf.mjs`
+- `?? tests/pilot-browser.test.mjs`
+- `?? tests/pilot-native.sh`
+- `?? tests/pilot.test.mjs`
+- `?? workers/coding/Dockerfile`
+- `?? workers/coding/arena.mjs`
+- `?? workers/coding/registry.mjs`
+- `?? workers/interviews/channel.mjs`
+- `?? workers/interviews/check-supabase.mjs`
+- `?? workers/interviews/supabase-transport.mjs`
+- `?? workers/payments/provider.mjs`

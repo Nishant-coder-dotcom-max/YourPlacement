@@ -33,6 +33,7 @@ export function ProfilePage() {
     <StudentNav />
     <div className="mx-auto max-w-3xl px-5 py-10">
       <Link to="/dashboard" className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-brand"><ArrowLeft size={16} /> Back to dashboard</Link>
+      <Link to="/membership" className="ml-4 text-sm font-semibold text-brand">My membership</Link>
       <section className="mt-6 rounded-2xl border bg-white p-6 shadow-sm sm:p-8">
         <h1 className="text-3xl font-bold tracking-tight text-ink">{result?.profile?.full_name ? 'Edit your profile' : 'Complete your profile'}</h1>
         {!loaded ? <p role="status" className="mt-8 text-sm">Loading profile…</p> : result.error ? <>

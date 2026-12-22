@@ -1,27 +1,160 @@
-import { ArrowRight, BookOpen, BrainCircuit, Building2, CheckCircle2, Code2, FileCheck2, GraduationCap, UsersRound } from 'lucide-react'
+﻿import { ArrowDown, ArrowRight, AudioLines, BookOpen, Braces, Building2, Calculator, Check, ClipboardList, MessageSquare, Pause, Play, SquareCode, Terminal } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
-import { Button } from '../components/ui/Button'
+import { BrandTagline } from '../components/layout/Brand'
+import { useAuth } from '../features/auth/useAuth'
+import { supabase } from '../lib/supabase'
+import './landing.css'
+
+const companyExamples = ['TCS', 'Cognizant', 'Infosys', 'Accenture', 'IBM', 'Capgemini', 'Wipro', 'Deloitte', 'LTIMindtree', 'HCLTech']
+const waveform = [8, 14, 21, 13, 29, 37, 23, 44, 29, 19, 33, 24, 13, 21, 10, 7]
+
+const modules = [
+  { icon: AudioLines, title: 'AI Live Mock Interview', heading: 'Find your voice before interview day.', description: 'Talk through realistic questions in a live voice conversation and review feedback after the session.', items: ['Resume-informed or custom interviews', 'Company, role and recruitment-round setup', 'Post-interview feedback'], path: '/interviews', action: 'Open AI Interview' },
+  { icon: SquareCode, title: 'Advanced Coding Arena', heading: 'Write it. Run it. Get it right.', description: 'Solve problems in a dedicated editor, grade against public and private test cases, and review your submissions.', items: ['C, C++, Java, Python and JavaScript', 'Public sample runs and private grading', 'Submission results and progress'], path: '/arena', action: 'Open Coding Arena' },
+]
 
 const tracks = [
-  { icon: BrainCircuit, title: 'Aptitude', description: 'Build speed and accuracy in quantitative, logical, and verbal ability.' },
-  { icon: Code2, title: 'Coding', description: 'Practice core DSA patterns across the languages companies expect.' },
-  { icon: UsersRound, title: 'Communication', description: 'Prepare for spoken rounds, writing tasks, and professional communication.' },
-  { icon: BookOpen, title: 'Technical foundations', description: 'Strengthen CS essentials from OOPs and DBMS to networks and cloud.' },
+  { icon: Building2, title: 'Company preparation', description: 'Explore paths by company, role and hiring round.', to: '/companies' },
+  { icon: ClipboardList, title: 'Mock assessments', description: 'Try timed tests and review your results.', to: '/assessments' },
+  { icon: BookOpen, title: 'Topic-wise learning', description: 'Build a foundation with structured batches.', to: '/batches' },
+  { icon: Calculator, title: 'Aptitude practice', description: 'Work through quantitative, logical and verbal topics.', to: '/batches' },
+  { icon: Braces, title: 'Technical fundamentals', description: 'Review core computer science concepts.', to: '/batches' },
+  { icon: MessageSquare, title: 'Communication', description: 'Practice grammar and professional communication.', to: '/batches' },
 ]
-const companies = ['TCS', 'Capgemini', 'Cognizant', 'Accenture', 'Infosys', 'Wipro', 'IBM', 'Deloitte']
+
+function InterviewPreview() {
+  return <div className="preview preview-interview">
+    <div className="preview-bar"><AudioLines size={17} aria-hidden="true" /><span>AI Live Mock Interview</span><span className="preview-label">Voice</span></div>
+    <div className="interview-screen">
+      <div className="waveform" aria-hidden="true">{waveform.map((height, i) => <span key={i} style={{ height }} />)}</div>
+      <div className="preview-prompt"><span>Example interview question</span><p>Tell me about a project you’re proud of.</p></div>
+    </div>
+  </div>
+}
+
+function ArenaPreview() {
+  return <div className="preview preview-arena">
+    <div className="preview-bar"><Terminal size={17} aria-hidden="true" /><span>Coding Arena</span><span className="preview-label">Python</span></div>
+    <pre aria-label="Example Python solution"><code><span className="code-keyword">def</span>{' '}<span className="code-function">has_duplicate</span>(nums):{'\n'}{'    '}<span className="code-keyword">return</span> len(set(nums)) &lt; len(nums)</code></pre>
+    <div className="preview-result"><Check size={14} aria-hidden="true" /> Example run · Public tests passed</div>
+  </div>
+}
+
+function CompanySection() {
+  const { session } = useAuth()
+  const userId = session?.user.id
+  const [result, setResult] = useState<{ userId: string; names: string[] }>()
+  const names = result?.userId === userId ? result?.names : undefined
+  const companies = names ?? companyExamples
+  const [paused, setPaused] = useState(false)
+  const canScroll = companies.length >= 7
+
+  useEffect(() => {
+    if (!supabase || !userId) return
+    const controller = new AbortController()
+    void supabase.from('companies').select('name').eq('is_published', true)
+      .order('name').limit(24).abortSignal(controller.signal)
+      .then(({ data, error }) => {
+        if (!controller.signal.aborted && !error) {
+          setResult({ userId, names: [...new Set((data ?? []).map(company => company.name))] })
+        }
+      })
+    return () => controller.abort()
+  }, [userId])
+
+  return <section id="companies" className="company-strip" aria-labelledby="company-title">
+    <div className="site-container">
+      <div className="company-heading">
+        <div><h2 id="company-title">Company-specific preparation</h2><p>{names ? 'Published company paths' : 'Examples from the preparation catalog'}</p></div>
+        <Link to="/companies" className="text-link">Browse companies <ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
+      {companies.length === 0 ? <p className="mt-4 text-sm text-muted">No company preparation paths are published yet.</p> :
+        <div className={`company-marquee ${canScroll ? 'can-scroll' : ''} ${paused ? 'is-paused' : ''}`}>
+          <div className="company-window">
+            <div className="company-track" style={{ animationDuration: `${companies.length * 3.5}s` }}>
+              <ul>{companies.map(name => <li key={name}>{name}</li>)}</ul>
+              {canScroll && <ul className="company-clone" aria-hidden="true">{companies.map(name => <li key={name}>{name}</li>)}</ul>}
+            </div>
+          </div>
+          {canScroll && <button type="button" className="marquee-toggle" onClick={() => setPaused(!paused)} aria-label={paused ? 'Resume company marquee' : 'Pause company marquee'}>
+            {paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
+          </button>}
+        </div>}
+    </div>
+  </section>
+}
 
 export function LandingPage() {
   const { hash } = useLocation()
+  const { session } = useAuth()
+  const main = useRef<HTMLElement>(null)
   useEffect(() => {
-    if (hash === '#how-it-works' || hash === '#tracks') document.getElementById(hash.slice(1))?.scrollIntoView()
+    if (['#how-it-works', '#tracks', '#companies'].includes(hash)) document.getElementById(hash.slice(1))?.scrollIntoView()
   }, [hash])
-  const jumpToTracks = () => document.getElementById('tracks')?.scrollIntoView({ behavior: 'smooth' })
-  return <main>
-    <section className="relative overflow-hidden bg-gradient-to-b from-blue-50 via-white to-white"><div className="absolute left-1/2 top-0 -z-0 size-[36rem] -translate-x-1/2 rounded-full bg-blue-100/50 blur-3xl" /><div className="relative z-10 mx-auto max-w-7xl px-5 pb-20 pt-20 text-center lg:px-8 lg:pb-28 lg:pt-28"><div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-1.5 text-sm font-medium text-brand shadow-sm"><GraduationCap size={16} /> Built for campus placement preparation</div><h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">Prepare with clarity.<br /><span className="text-brand">Show up with confidence.</span></h1><p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">PlacementGuide brings your aptitude, coding, communication, and technical preparation into one focused path—built for the way Indian campus hiring works.</p><div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><Button className="px-5 py-3" onClick={jumpToTracks}>Explore preparation tracks <ArrowRight size={17} /></Button><Button variant="secondary" className="px-5 py-3" onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}>See how it works</Button></div><div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-3 text-left shadow-xl shadow-blue-950/5 sm:grid-cols-3 sm:gap-0 sm:p-0">{[['01', 'Choose your path', 'Start with the fundamentals or a company-specific plan.'], ['02', 'Practice with purpose', 'Learn topic by topic, then apply it in realistic tests.'], ['03', 'Know what to improve', 'Use progress insights to focus your next session.']].map(([number, title, copy], index) => <div key={number} className={`p-5 ${index < 2 ? 'sm:border-r sm:border-slate-100' : ''}`}><span className="text-xs font-bold text-brand">{number}</span><h2 className="mt-2 font-semibold text-ink">{title}</h2><p className="mt-1 text-sm leading-5 text-muted">{copy}</p></div>)}</div></div></section>
-    <section id="tracks" className="scroll-mt-20 mx-auto max-w-7xl px-5 py-20 lg:px-8"><div className="max-w-2xl"><p className="text-sm font-semibold text-brand">ONE CLEAR FOUNDATION</p><h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Everything you need for the first round—and beyond.</h2><p className="mt-4 leading-7 text-muted">Build durable placement skills before moving into the details of a company’s hiring process.</p></div><div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{tracks.map(({ icon: Icon, title, description }) => <article key={title} className="rounded-xl border border-slate-200 p-6 transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-950/5"><div className="grid size-10 place-items-center rounded-lg bg-blue-50 text-brand"><Icon size={21} /></div><h3 className="mt-5 font-semibold text-ink">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{description}</p></article>)}</div></section>
-    <section id="how-it-works" className="scroll-mt-20 bg-slate-50 py-20"><div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-2 lg:items-center lg:px-8"><div><p className="text-sm font-semibold text-brand">PREPARE WITH INTENT</p><h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">A calmer, more organised way to prepare.</h2><div className="mt-8 space-y-5">{[['Structured learning', 'Follow concise modules before jumping into questions.'], ['Practice that mirrors placement', 'Move from topic practice to time-bound mock assessments.'], ['Progress you can act on', 'See strengths and weak areas without the noise.']].map(([title, copy]) => <div className="flex gap-3" key={title}><CheckCircle2 className="mt-0.5 shrink-0 text-brand" size={20} /><div><h3 className="font-semibold text-ink">{title}</h3><p className="mt-1 text-sm leading-6 text-muted">{copy}</p></div></div>)}</div></div><div className="rounded-2xl bg-ink p-7 text-white shadow-2xl shadow-blue-950/20 sm:p-9"><div className="flex items-center justify-between"><span className="text-sm font-medium text-blue-200">Your preparation snapshot</span><FileCheck2 className="text-blue-300" /></div><p className="mt-8 text-4xl font-bold">One focused plan</p><p className="mt-2 max-w-sm text-sm leading-6 text-slate-300">Begin with core skills, personalise around target companies, and grow your confidence one session at a time.</p><div className="mt-9 grid grid-cols-2 gap-3"><div className="rounded-xl bg-white/10 p-4"><p className="text-2xl font-bold">4</p><p className="mt-1 text-xs text-slate-300">Core tracks</p></div><div className="rounded-xl bg-white/10 p-4"><p className="text-2xl font-bold">15+</p><p className="mt-1 text-xs text-slate-300">Target companies</p></div></div></div></div></section>
-    <section id="companies" className="mx-auto max-w-7xl px-5 py-20 text-center lg:px-8"><Building2 className="mx-auto text-brand" size={28} /><p className="mt-4 text-sm font-semibold text-brand">COMPANY-SPECIFIC PATHS</p><h2 className="mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">Prepare for the companies on your campus.</h2><p className="mx-auto mt-4 max-w-xl leading-7 text-muted">Company plans will reflect the hiring role and year—because no two recruitment processes are exactly alike.</p><div className="mx-auto mt-9 flex max-w-4xl flex-wrap justify-center gap-3">{companies.map((company) => <span className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600" key={company}>{company}</span>)}</div><Link to="/companies" className="mt-7 inline-block text-sm font-semibold text-brand underline">Browse company preparation</Link></section>
-    <section className="bg-brand px-5 py-16 text-center text-white"><h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Your career. Your preparation. Your placement.</h2><p className="mx-auto mt-4 max-w-xl text-blue-100">Start building the foundations for the opportunity you want.</p><Button variant="secondary" className="mt-7 border-white bg-white text-brand hover:bg-blue-50" onClick={jumpToTracks}>Explore preparation tracks <ArrowRight size={17} /></Button></section>
+
+  useEffect(() => {
+    if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('revealed')
+        observer.unobserve(entry.target)
+      }
+    }, { threshold: 0.15 })
+    main.current?.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
+
+  return <main ref={main} className="landing">
+    <section aria-labelledby="hero-title" className="landing-hero brand-backdrop">
+      <div className="site-container hero-grid">
+        <div className="hero-copy">
+          <p className="hero-kicker">The placement prep workspace</p>
+          <h1 id="hero-title">Practice today.<br /><span>Get placement-ready.</span></h1>
+          <BrandTagline onDark className="hero-tagline" />
+          <p className="hero-description">Rehearse your next interview out loud, solve coding challenges, and prepare for the companies you’re targeting.</p>
+          <div className="hero-actions">
+            <Link to="/interviews" className="site-button site-button-cyan"><AudioLines size={18} aria-hidden="true" /> Start AI Interview <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link to="/arena" className="site-button site-button-outline"><SquareCode size={18} aria-hidden="true" /> Open Coding Arena</Link>
+          </div>
+          <a href="#tracks" className="hero-jump">Explore Placement Preparation <ArrowDown size={15} aria-hidden="true" /></a>
+        </div>
+        <figure className="hero-previews">
+          <figcaption><span /> Product previews</figcaption>
+          <InterviewPreview />
+          <ArenaPreview />
+        </figure>
+      </div>
+    </section>
+    <CompanySection />
+    <section id="how-it-works" className="site-container landing-section" aria-labelledby="modules-title">
+      <p className="section-kicker">Interview and coding practice</p>
+      <h2 id="modules-title">Practice for the rounds that count.</h2>
+      <div className="module-grid">
+        {modules.map(({ icon: Icon, title, heading, description, items, path, action }) => <article className="module-card" key={title} data-reveal>
+          <p className="module-label"><Icon size={20} aria-hidden="true" />{title}</p>
+          <h3>{heading}</h3>
+          <p>{description}</p>
+          <ul>{items.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
+          <Link to={path} className="text-link">{action} <ArrowRight size={17} aria-hidden="true" /></Link>
+        </article>)}
+      </div>
+    </section>
+    <section id="tracks" className="track-section landing-section" aria-labelledby="tracks-title">
+      <div className="site-container">
+        <p className="section-kicker">Learning and assessments</p>
+        <h2 id="tracks-title">Build the skills behind every round.</h2>
+        <div className="track-grid">{tracks.map(({ icon: Icon, title, description, to }) => <Link key={title} to={to} className="track-card" data-reveal>
+          <span className="track-icon"><Icon size={21} aria-hidden="true" /></span>
+          <div><h3>{title}</h3><p>{description}</p></div>
+          <ArrowRight size={17} className="track-arrow" aria-hidden="true" />
+        </Link>)}</div>
+        <div className="landing-cta brand-backdrop">
+          <div><h2>What will you practice today?</h2><p>{session ? 'Pick up where you left off.' : 'Create an account to start your placement preparation.'}</p></div>
+          <Link to={session ? '/dashboard' : '/register'} className="site-button site-button-cyan">{session ? 'Go to dashboard' : 'Start preparing'} <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+      </div>
+    </section>
   </main>
 }

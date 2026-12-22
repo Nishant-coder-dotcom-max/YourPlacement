@@ -298,7 +298,14 @@ begin
     perform public.submit_mock_assessment(attempt.id, '{}'::jsonb);
     select * into strict attempt from public.mock_attempt_sessions where id = attempt.id;
   end if;
-  select jsonb_agg(value - array['answer','answer_config','explanation','explanation_policy'] order by ordinality) into safe_questions
+  select jsonb_agg((value - array['answer','answer_config','explanation','explanation_policy']) ||
+    jsonb_build_object('input_kind', case
+      when coalesce(value->>'question_type', 'mcq') = 'mcq'
+        or (value->>'question_type' = 'reading_comprehension' and value->'answer_config' ? 'option_key') then 'single_choice'
+      when value->>'question_type' = 'multiple_select' then 'multiple_choice'
+      when value->>'question_type' = 'numerical' then 'number'
+      else 'text'
+    end) order by ordinality) into safe_questions
     from jsonb_array_elements(attempt.questions) with ordinality;
   return jsonb_build_object('id', attempt.id, 'title', attempt.title, 'questions', safe_questions,
     'deadline', attempt.deadline, 'answers', attempt.answers,
@@ -359,8 +366,8 @@ end;
 $$;
 
 create function public.admin_import_assessment_questions(rows jsonb)
-returns jsonb language plpgsql security invoker set search_path = '' as $$
-declare item jsonb; matches uuid[]; question_id uuid; reused boolean; eligible boolean;
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare item jsonb; matches uuid[]; imported_question_id uuid; reused boolean; eligible boolean;
   answer_key jsonb; result jsonb := '[]'; csv_row integer := 1; seen uuid[] := '{}';
 begin
   if not public.has_content_role('admin') then raise exception 'Administrator access required' using errcode = '42501'; end if;
@@ -376,25 +383,25 @@ begin
       if cardinality(matches) > 1 then raise exception 'More than one existing question matches this statement and topic'; end if;
       reused := matches is not null;
       if reused then
-        question_id := matches[1];
+        imported_question_id := matches[1];
       else
         if item->>'verification_status' is distinct from 'verified'
           or item->>'statement' ~* '^\s*(placeholder\y|todo\y|lorem ipsum\y|tbd\y|question\s*[0-9]+\s*$)'
         then
           item := item || '{"is_published":false}'::jsonb;
         end if;
-        question_id := public.admin_save_question(item - 'id');
+        imported_question_id := public.admin_save_question(item - 'id');
       end if;
-      if question_id = any(seen) then raise exception 'Duplicate question in the file'; end if;
-      seen := array_append(seen, question_id);
+      if imported_question_id = any(seen) then raise exception 'Duplicate question in the file'; end if;
+      seen := array_append(seen, imported_question_id);
       select q.verification_status = 'verified' and q.is_published and q.question_type <> 'coding'
         and (q.question_type not in ('mcq', 'multiple_select', 'numerical', 'fill_in_blank') or k.question_id is not null),
         k.answer_config
       into eligible, answer_key
       from public.questions q left join public.question_answer_keys k on k.question_id = q.id
-      where q.id = question_id;
-      if eligible and answer_key is not null then perform public.validate_question_answer_config(question_id, answer_key); end if;
-      result := result || jsonb_build_array(jsonb_build_object('id', question_id, 'reused', reused, 'eligible', eligible));
+      where q.id = imported_question_id;
+      if eligible and answer_key is not null then perform public.validate_question_answer_config(imported_question_id, answer_key); end if;
+      result := result || jsonb_build_array(jsonb_build_object('id', imported_question_id, 'reused', reused, 'eligible', eligible));
     exception when others then
       raise exception 'CSV record %: %', csv_row, sqlerrm using errcode = sqlstate;
     end;

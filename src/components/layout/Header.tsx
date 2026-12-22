@@ -1,7 +1,49 @@
-import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
+﻿import { AudioLines, Menu, SquareCode, X } from 'lucide-react'
+import { useId, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../../features/auth/useAuth'
-const action = 'inline-flex justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
-const links = [{ label: 'Home', to: '/' }, { label: 'How it works', to: '/#how-it-works' }, { label: 'Preparation tracks', to: '/#tracks' }, { label: 'Companies', to: '/companies' }, { label: 'Batches', to: '/batches' }]
-export function Header() { const { session } = useAuth(); const [open, setOpen] = useState(false); const close = () => setOpen(false); return <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/90 backdrop-blur"><nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8"><Link to="/" className="flex items-center gap-2" onClick={close}><span className="grid size-8 place-items-center rounded-lg bg-brand text-sm font-extrabold text-white">P</span><span className="text-lg font-bold tracking-tight text-ink">PlacementGuide</span></Link><div className="hidden items-center gap-6 lg:flex">{links.map((link) => <NavLink key={link.label} to={link.to} className="text-sm font-medium text-muted transition hover:text-brand">{link.label}</NavLink>)}</div><div className="hidden items-center gap-4 lg:flex">{session ? <Link to="/dashboard" className={action}>Go to dashboard</Link> : <><Link to="/login" className="text-sm font-semibold text-muted transition hover:text-brand">Log in</Link><Link to="/register" className={action}>Start preparing</Link></>}</div><button className="rounded-lg p-2 text-ink lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open}>{open ? <X size={22} /> : <Menu size={22} />}</button></nav>{open && <div className="border-t border-slate-100 bg-white px-5 py-4 lg:hidden"><div className="mx-auto flex max-w-7xl flex-col gap-1">{links.map((link) => <NavLink key={link.label} to={link.to} onClick={close} className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-slate-50">{link.label}</NavLink>)}{session ? <Link to="/dashboard" onClick={close} className={action + " mt-2"}>Go to dashboard</Link> : <><Link to="/login" onClick={close} className="mt-2 rounded-lg px-3 py-2 text-sm font-semibold text-muted">Log in</Link><Link to="/register" onClick={close} className={action}>Start preparing</Link></>}</div></div>}</header> }
+import { StudentNav } from './StudentNav'
+import { Brand } from './Brand'
+
+const links = [
+  { label: 'AI Interview', to: '/interviews', icon: AudioLines },
+  { label: 'Coding Arena', to: '/arena', icon: SquareCode },
+  { label: 'Companies', to: '/companies' },
+  { label: 'Batches', to: '/batches' },
+]
+
+export function Header() {
+  const { session } = useAuth()
+  const [open, setOpen] = useState(false)
+  const menuId = useId()
+  const close = () => setOpen(false)
+
+  if(session)return <StudentNav/>
+  return <header className="site-header sticky top-0 z-30 border-b border-indigo-100 bg-white">
+    <nav aria-label="Main navigation" className="site-container public-nav" onKeyDown={event => {
+      if (event.key === 'Escape' && open) {
+        close()
+        event.currentTarget.querySelector('button')?.focus()
+      }
+    }} onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) close()
+    }}>
+      <Link to="/" onClick={close}><Brand /></Link>
+      <button type="button" className="nav-toggle rounded-lg p-2 text-ink" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-controls={menuId} aria-expanded={open}>
+        {open ? <X size={22} /> : <Menu size={22} />}
+      </button>
+      <div id={menuId} className={`public-menu ${open ? 'is-open' : ''}`}>
+        <div className="public-links">
+          {links.map(({ label, to, icon: Icon }) => <NavLink key={to} to={to} onClick={close} className="nav-link">
+            {Icon && <Icon size={17} aria-hidden="true" />}{label}
+          </NavLink>)}
+          <Link to="/#tracks" onClick={close} className="nav-link">Preparation</Link>
+        </div>
+        <div className="public-actions">
+            <Link to="/login" onClick={close} className="nav-link">Log in</Link>
+            <Link to="/register" onClick={close} className="site-button site-button-brand">Start preparing</Link>
+        </div>
+      </div>
+    </nav>
+  </header>
+}

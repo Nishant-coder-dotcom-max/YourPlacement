@@ -1,3 +1,4 @@
+import Builder from '../simulations/Builder'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, Outlet, Route, Routes } from 'react-router-dom'
 import { Button } from '../../components/ui/Button'
@@ -12,7 +13,14 @@ import { explain } from './errors'
 import { Pagination, Records, type Row } from './Records'
 import { batches, companies, questionResource, type Resource } from './resources'
 
-const sections = ['dashboard', 'questions', 'companies', 'assessments', 'users', 'batches', 'settings']
+import { InterviewAdmin } from '../interviews/Admin'
+
+import { PlanMatrix } from './PlanMatrix'
+import Payments from '../membership/Payments'
+import {commerce,studioResources} from './management'
+import {StudioImport} from './StudioImport'
+import ArenaAdmin from '../arena/Admin'
+const sections = ['dashboard', 'questions', 'companies', 'assessments', 'simulations', 'interviews', 'arena', 'users', 'batches', 'studio', 'membership', 'payments', 'settings']
 
 function AdminGuard() {
   const { session, isLoading, recovery, signOut, error } = useAuth()
@@ -46,7 +54,7 @@ function AdminGuard() {
   return <main className="min-h-screen bg-slate-50">
     <header className="border-b bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-5 py-4">
-        <Link to="/admin/dashboard" className="mr-auto font-bold">PlacementGuide Admin</Link>
+        <Link to="/admin/dashboard" className="mr-auto font-bold">yourrPlacement Admin</Link>
         <Link to="/dashboard" className="text-sm text-brand underline">Student dashboard</Link>
         <Button variant="secondary" onClick={() => void signOut()}>Sign out</Button>
       </div>
@@ -109,6 +117,7 @@ function Catalogue({ choices }: { choices: Resource[] }) {
       {choices.map((choice) => <Button key={choice.table} aria-pressed={choice.table === selected}
         variant={choice.table === selected ? 'primary' : 'secondary'} onClick={() => setSelected(choice.table)}>{choice.title}</Button>)}
     </div>}
+    {resource.table==='packages'&&<PlanMatrix/>}
     <Records key={resource.table} resource={resource} />
   </>
 }
@@ -255,9 +264,15 @@ export function AdminApp() {
       <Route path="dashboard" element={<AdminDashboard />} />
       <Route path="questions" element={<><Catalogue key="questions" choices={[questionResource]} /><ReviewQueue /></>} />
       <Route path="companies" element={<Catalogue key="companies" choices={companies} />} />
+      <Route path="simulations" element={<Builder/>} />
       <Route path="assessments" element={<><AssessmentBuilder /><AssessmentResults /></>} />
       <Route path="users" element={<Students />} />
       <Route path="batches" element={<><Catalogue key="batches" choices={batches} /><BatchAssignment /></>} />
+      <Route path="studio" element={<><Catalogue key="studio" choices={studioResources}/><StudioImport/></>} />
+      <Route path="payments" element={<Payments staff/>} />
+      <Route path="membership" element={<Catalogue key="membership" choices={commerce}/>} />
+      <Route path="arena" element={<ArenaAdmin />} />
+      <Route path="interviews" element={<InterviewAdmin />} />
       <Route path="settings" element={<AdminDashboard key="settings" settings />} />
       <Route path="*" element={<p>Admin page not found. <Link to="/admin/dashboard" className="text-brand underline">Go to the dashboard</Link>.</p>} />
     </Route>

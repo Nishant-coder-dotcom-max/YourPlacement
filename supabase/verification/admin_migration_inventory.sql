@@ -81,7 +81,15 @@ with evidence(version, migration, checks) as (
       'coding_worker_health', to_regclass('public.coding_worker_health') is not null,
       'queue_coding_submission', to_regprocedure('public.queue_coding_submission(uuid,uuid,uuid,uuid,text)') is not null)),
     ('20261115230000', 'batch_practice_reviews', jsonb_build_object(
-      'get_practice_reviews', to_regprocedure('public.get_practice_reviews(uuid[])') is not null))
+      'get_practice_reviews', to_regprocedure('public.get_practice_reviews(uuid[])') is not null)),
+    ('20261115240000', 'assessment_builder', jsonb_build_object(
+      'archived_at', exists (select 1 from information_schema.columns where table_schema='public'
+        and table_name='mock_assessments' and column_name='archived_at' and data_type='timestamp with time zone'),
+      'admin_import_assessment_questions', to_regprocedure('public.admin_import_assessment_questions(jsonb)') is not null,
+      'save_mock_answer', to_regprocedure('public.save_mock_answer(uuid,uuid,jsonb)') is not null)),
+    ('20261115250000', 'company_preparation', jsonb_build_object(
+      'recruitment_stage_topics', to_regclass('public.recruitment_stage_topics') is not null,
+      'get_round_practice_questions', to_regprocedure('public.get_round_practice_questions(uuid,uuid,uuid)') is not null))
 )
 select to_regclass('supabase_migrations.schema_migrations') is not null as history_table_exists,
   (select coalesce(jsonb_agg(version order by version), '[]'::jsonb)

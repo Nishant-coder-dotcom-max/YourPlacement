@@ -4,6 +4,7 @@ import { TextField } from '../../components/ui/TextField'
 import { supabase } from '../../lib/supabase'
 import { readQuestionCsv, writeQuestionCsv } from './questionCsv'
 import { explain } from './errors'
+import { SamplePicker } from './SamplePicker'
 import type { Resource } from './resources'
 
 export type Row = Record<string, unknown>
@@ -90,6 +91,37 @@ function initialDate(value: unknown) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
 }
 
+const lookupQueries: Record<string, string> = {
+  packages: 'id,title', studio_assets: 'id,title', studio_material: 'id,title', curriculum_categories: 'id,title', companies: 'id,name', batches: 'id,title', topics: 'id,title',
+  company_roles: 'id,title,hiring_year,drive_name,companies(name)',
+  recruitment_stages: 'id,title,stage_order,company_roles(title,hiring_year,drive_name,companies(name))',
+}
+
+function lookupLabel(row: Row): string {
+  const parent = (row.company_roles ?? row.companies) as Row | null
+  return [parent && lookupLabel(parent), row.stage_order, row.title ?? row.name, row.hiring_year, row.drive_name].filter(Boolean).join(' · ')
+}
+
+function RecordLookup({ name, table, label, value, required }: { name: string; table: string; label: string; value: unknown; required?: boolean }) {
+  const [result, setResult] = useState<{ rows: Row[]; error?: string }>()
+  useEffect(() => {
+    if (!supabase) return
+    const abort = new AbortController()
+    void supabase.from(table).select(lookupQueries[table]).order('id').abortSignal(abort.signal).then(({ data, error }) => {
+      if (!abort.signal.aborted) setResult({ rows: (data ?? []) as unknown as Row[], error: error?.message })
+    })
+    return () => abort.abort()
+  }, [table])
+  if (!result || result.error) return <p role={result?.error ? 'alert' : 'status'}>{result?.error ?? `Loading ${label.toLowerCase()} choices…`}</p>
+  return <label className="text-sm font-semibold">{label}
+    <select className={fieldClass} name={name} required={required} defaultValue={String(value ?? '')}>
+      <option value="">Select {label.toLowerCase()}</option>
+      {result.rows.slice().sort((a, b) => lookupLabel(a).localeCompare(lookupLabel(b))).map((row) =>
+        <option key={String(row.id)} value={String(row.id)}>{lookupLabel(row)}</option>)}
+    </select>
+  </label>
+}
+
 function RecordForm({ resource, row, onSave, onCancel }: {
   resource: Resource
   row: Row
@@ -102,12 +134,16 @@ function RecordForm({ resource, row, onSave, onCancel }: {
     event.preventDefault()
     if (pending) return
     const data = new FormData(event.currentTarget)
+    if (resource.fields.some((field) => field.lookup && !data.has(field.key))) {
+      setError('Wait for all catalogue choices to load before saving.')
+      return
+    }
     setPending(true)
     setError('')
     try {
       const payload: Row = {}
       for (const field of resource.fields) {
-        if (!data.has(field.key) && field.type !== 'boolean') continue
+        if (!data.has(field.key) && (field.type !== 'boolean' || (resource.table === 'companies' && field.key === 'is_published' && row.archived_at))) continue
         const value = String(data.get(field.key) ?? '').trim()
         if (field.required && value === '') throw new Error(`${field.label} is required.`)
         if (field.type === 'json' && value) {
@@ -133,11 +169,12 @@ function RecordForm({ resource, row, onSave, onCancel }: {
 
   return <form className="my-4 grid gap-4 rounded-xl border bg-white p-5 sm:grid-cols-2" onSubmit={submit}>
     <h2 className="font-semibold sm:col-span-2">{Object.keys(row).length ? 'Edit record' : 'Add record'}</h2>
-    {resource.fields.map((field) => {
+    {resource.table==='access_samples'?<SamplePicker initial={String(row.feature??'aptitude')} resource={String(row.resource??'')}/>:resource.fields.map((field) => {
       const value = row[field.key] ?? field.initial
-      const locked = Object.keys(row).length > 0 && resource.key?.includes(field.key)
+      const locked = Object.keys(row).length > 0 && (resource.key?.includes(field.key) || (resource.table==='packages'&&field.key==='code'))
+      if (field.lookup) return <RecordLookup key={field.key} name={field.key} table={field.lookup} label={field.label} value={value} required={field.required} />
       if (field.type === 'boolean') return <label key={field.key} className="flex min-h-10 items-center gap-2">
-        <input name={field.key} type="checkbox" defaultChecked={Boolean(value)} />{field.label}
+        <input name={field.key} type="checkbox" defaultChecked={Boolean(value)} disabled={resource.table === 'companies' && field.key === 'is_published' && Boolean(row.archived_at)} />{field.label}
       </label>
       if (field.choices) return <label key={field.key} className="text-sm font-semibold">{field.label}
         <select className={fieldClass} name={field.key} defaultValue={String(value ?? field.choices[0])}>
@@ -187,6 +224,8 @@ export function Records({ resource }: { resource: Resource }) {
   const [resultKey, setResultKey] = useState('')
   const [changing, setChanging] = useState(false)
   const question = resource.table === 'questions'
+  const company = resource.table === 'companies'
+  const canDelete = ['studio_material','studio_presets','studio_questions','access_samples','curriculum_categories', 'companies', 'company_roles', 'recruitment_stages', 'recruitment_stage_topics'].includes(resource.table)
   const keys = resource.key ?? ['id']
   const requestKey = JSON.stringify([search, difficulty, newest, page, revision])
   const busy = resultKey !== requestKey
@@ -213,7 +252,10 @@ export function Records({ resource }: { resource: Resource }) {
 
   async function save(values: Row) {
     if (!supabase || !edit) return
-    if (question) {
+    if (resource.table==='memberships') {
+      const result=await supabase.rpc('grant_membership',{student:values.student_id,plan:values.package_id})
+      if(result.error)throw result.error
+    } else if (question) {
       const result = await supabase.rpc('admin_save_question', { payload: values })
       if (result.error) throw result.error
     } else if (Object.keys(edit).length) {
@@ -249,6 +291,32 @@ export function Records({ resource }: { resource: Resource }) {
     }
   }
 
+  async function changeCatalogue(row: Row, action: 'archive' | 'restore' | 'delete') {
+    if (!supabase || changing || !window.confirm(
+      action === 'delete' ? 'Permanently delete this record? Linked content and assessment history block deletion.'
+        : action === 'archive' ? 'Archive this company and hide its preparation path?' : 'Restore and publish this company?',
+    )) return
+    setChanging(true)
+    setError('')
+    try {
+      const table = supabase.from(resource.table)
+      const operation = action === 'delete' ? table.delete() : table.update({
+        archived_at: action === 'archive' ? new Date().toISOString() : null,
+        is_published: action === 'restore',
+      })
+      const { error } = await operation.eq('id', row.id).select('id').single()
+      if (error?.code === '23503') throw new Error('This record is still linked to roles, rounds, preparation topics, questions, or assessments.')
+      if (error) throw error
+      setEdit(null)
+      if (action === 'delete' && page > 0 && rows.length === 1) setPage(page - 1)
+      refresh()
+    } catch (cause) {
+      setError(explain(cause))
+    } finally {
+      setChanging(false)
+    }
+  }
+
   return <>
     {question && <QuestionImport onSaved={refresh} />}
     <div className="flex flex-wrap items-end gap-3">
@@ -269,7 +337,8 @@ export function Records({ resource }: { resource: Resource }) {
         </label>
         <Button variant="secondary" disabled={busy || !rows.length} onClick={() => downloadQuestions(rows.map(withQuestionDetails))}>Export current page</Button>
       </>}
-      <Button onClick={() => setEdit({})}>Add record</Button>
+      {!['platform_config','feature_limits'].includes(resource.table)&&<Button onClick={() => setEdit({})}>Add record</Button>}
+      {!question&&<Button variant="secondary" onClick={()=>setNewest(!newest)}>{newest?'Sort by first column':'Newest first'}</Button>}
     </div>
     {edit && <RecordForm key={keys.map((key) => edit[key]).join('-')} resource={resource} row={edit} onSave={save} onCancel={() => setEdit(null)} />}
     {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
@@ -281,7 +350,27 @@ export function Records({ resource }: { resource: Resource }) {
             {resource.columns.map((column) => <td key={column} className="max-w-80 break-words p-3">{String(row[column] ?? '—')}</td>)}
             <td className="p-3">
               <div className="flex flex-wrap gap-1">
-                <Button variant="ghost" disabled={changing} onClick={() => setEdit(question ? withQuestionDetails(row) : row)}>Edit</Button>
+                {resource.table==='memberships'?(!row.revoked&&<>
+                {row.expires!=='infinity'&&<form className="flex gap-2" onSubmit={async e=>{
+                  e.preventDefault()
+                  const expiry=new Date(String(new FormData(e.currentTarget).get('expiry'))).toISOString()
+                  if(!confirm('Set membership expiry to '+expiry+'?'))return
+                  const r=await supabase!.from('memberships').update({expires:expiry}).eq('id',row.id).select('id').single()
+                  if(r.error)setError(r.error.message)
+                  else refresh()
+                }}>
+                  <input aria-label="New expiry" type="datetime-local" name="expiry" required defaultValue={initialDate(row.expires)}/>
+                  <Button variant="secondary">Set expiry</Button>
+                </form>}
+                <Button variant="ghost" onClick={async()=>{
+                  if(!confirm('Revoke this pass immediately?'))return
+                  const r=await supabase!.from('memberships').update({revoked:new Date().toISOString()}).eq('id',row.id).select('id').single()
+                  if(r.error)setError(r.error.message)
+                  else refresh()
+                }}>Revoke</Button></>):<Button variant="ghost" disabled={changing} onClick={() => setEdit(question ? withQuestionDetails(row) : row)}>Edit</Button>}
+                {resource.table.startsWith('studio_')&&<details><summary>Preview</summary><pre className="max-w-60 whitespace-pre-wrap break-all">{JSON.stringify(row,null,2)}</pre></details>}
+                {company && <Button variant="ghost" disabled={changing} onClick={() => void changeCatalogue(row, row.archived_at ? 'restore' : 'archive')}>{row.archived_at ? 'Restore' : 'Archive'}</Button>}
+                {canDelete && (!company || Boolean(row.archived_at)) && <Button variant="ghost" disabled={changing} onClick={() => void changeCatalogue(row, 'delete')}>Delete permanently</Button>}
                 {question && <>
                   <Button variant="ghost" disabled={changing} onClick={() => void changeQuestion(row, false)}>Archive</Button>
                   <Button variant="ghost" disabled={changing} onClick={() => void changeQuestion(row, true)}>Delete</Button>

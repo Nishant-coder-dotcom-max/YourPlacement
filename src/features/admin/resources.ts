@@ -6,6 +6,7 @@ type Field = {
   choices?: string[]
   hint?: string
   initial?: string | number | boolean | object
+  lookup?: string
 }
 
 export type Resource = {
@@ -17,7 +18,7 @@ export type Resource = {
   key?: string[]
 }
 
-const company: Field = { key: 'company_id', label: 'Company ID' }
+const company: Field = { key: 'company_id', label: 'Company', lookup: 'companies' }
 const topic: Field = { key: 'topic_id', label: 'Topic ID' }
 const batch: Field = { key: 'batch_id', label: 'Batch ID' }
 const title: Field = { key: 'title', label: 'Title', required: true }
@@ -34,9 +35,9 @@ export const questionResource: Resource = {
     { key: 'question_type', label: 'Type', choices: ['mcq', 'multiple_select', 'numerical', 'fill_in_blank', 'coding', 'essay', 'email', 'reading_comprehension'], initial: 'mcq' },
     { key: 'difficulty', label: 'Difficulty', choices: ['easy', 'medium', 'hard'], initial: 'medium' },
     { key: 'verification_status', label: 'Status', choices: ['draft', 'verified', 'archived'], initial: 'draft' },
-    published, topic, company, { key: 'recruitment_stage_id', label: 'Recruitment round ID' },
+    published, topic, company, { key: 'recruitment_stage_id', label: 'Recruitment round', lookup: 'recruitment_stages' },
     { key: 'marks', label: 'Marks', type: 'number', required: true, initial: 1 },
-    { key: 'instructions', label: 'Instructions', type: 'textarea' },
+    { key: 'instructions', label: 'Instructions', type: 'textarea', hint: 'Text or studio: followed by JSON with code, passage, bars, pie, line, table or figures.' },
     { key: 'fill_blank_template', label: 'Fill-in-the-blank template', type: 'textarea' },
     { key: 'explanation', label: 'Explanation', type: 'textarea' },
     { key: 'options', label: 'Options', type: 'json', initial: [], hint: '[{"option_key":"A","option_text":"Example"}]' },
@@ -47,7 +48,7 @@ export const questionResource: Resource = {
 
 export const companies: Resource[] = [
   {
-    title: 'Companies', table: 'companies', search: 'name', columns: ['name', 'slug', 'is_published'],
+    title: 'Companies', table: 'companies', search: 'name', columns: ['name', 'slug', 'is_published', 'archived_at'],
     fields: [
       { key: 'name', label: 'Name', required: true }, slug, published,
       { key: 'overview', label: 'Overview and preparation material', type: 'textarea' },
@@ -58,12 +59,31 @@ export const companies: Resource[] = [
   },
   {
     title: 'Company roles', table: 'company_roles', search: 'title', columns: ['title', 'hiring_year', 'company_id', 'is_published'],
-    fields: [{ ...company, required: true }, title, description, { key: 'hiring_year', label: 'Hiring year', type: 'number', required: true }, { key: 'drive_name', label: 'Drive name' }, published],
+    fields: [{ ...company, required: true }, title, description,
+      {key:'source_url',label:'Employer or campus evidence (HTTPS)',type:'url'},
+      {key:'verified_on',label:'Last checked',type:'date'},
+      {key:'evidence',label:'Evidence status',choices:['Practice only','Verified 2027 campus','Historical','Role dependent','Awaiting confirmation'],initial:'Practice only'},
+      {key:'evidence_note',label:'Scope, program, campus and verified facts',type:'textarea'}, { key: 'required_skills', label: 'Required skills', type: 'textarea' },
+      { key: 'eligibility', label: 'Eligibility', type: 'textarea' },
+      { key: 'hiring_year', label: 'Reference year', type: 'number', required: true }, { key: 'drive_name', label: 'Preparation track' }, published],
   },
   {
     title: 'Recruitment rounds', table: 'recruitment_stages', search: 'title', columns: ['title', 'stage_order', 'company_role_id'],
-    fields: [{ key: 'company_role_id', label: 'Company role ID', required: true }, title, description,
-      { key: 'stage_order', label: 'Round order', type: 'number', required: true }, { key: 'duration_minutes', label: 'Duration in minutes', type: 'number' }],
+    fields: [{ key: 'company_role_id', label: 'Company and role', lookup: 'company_roles', required: true }, title, description,
+      {key:'module',label:'Activity',choices:['auto','topic','arena','studio','mock','interview','soon'],initial:'auto'},
+      {key:'priority',label:'Preparation priority',initial:'Core'},
+      {key:'question_count',label:'Confirmed question count',type:'number'},
+      { key: 'round_type', label: 'Round category', choices: ['aptitude','reasoning','communication','coding','technical','hr','managerial','other'], initial: 'other' },
+      { key: 'stage_order', label: 'Round order', type: 'number', required: true }, { key: 'duration_minutes', label: 'Duration in minutes', type: 'number' },
+      { ...published, initial: true }],
+  },
+  {
+    title: 'Round preparation topics', table: 'recruitment_stage_topics', search: '', columns: ['recruitment_stage_id', 'batch_id', 'topic_id'],
+    fields: [
+      { key: 'recruitment_stage_id', label: 'Recruitment round', lookup: 'recruitment_stages', required: true },
+      { ...batch, label: 'Preparation batch', lookup: 'batches', required: true },
+      { ...topic, label: 'Preparation topic', lookup: 'topics', required: true },
+    ],
   },
 ]
 
@@ -77,8 +97,11 @@ export const batches: Resource[] = [
     fields: [title, slug, category, description, published],
   },
   {
+    title: 'Topic categories', table: 'curriculum_categories', search: 'title', columns: ['title'], fields: [title],
+  },
+  {
     title: 'Batch topics', table: 'batch_topics', search: '', key: ['batch_id', 'topic_id'], columns: ['batch_id', 'topic_id', 'topic_order'],
-    fields: [{ ...batch, required: true }, { ...topic, required: true }, { key: 'topic_order', label: 'Topic order', type: 'number', required: true }],
+    fields: [{ ...batch, lookup: 'batches', required: true }, { ...topic, lookup: 'topics', required: true }, { key:'category_id', label:'Topic category', lookup:'curriculum_categories' }, { key: 'topic_order', label: 'Topic order', type: 'number', required: true }],
   },
   {
     title: 'Lessons', table: 'lessons', search: 'title', columns: ['title', 'topic_id', 'lesson_order', 'is_published'],

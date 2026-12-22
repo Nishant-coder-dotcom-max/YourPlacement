@@ -1,10 +1,10 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
-  --color-ink: #10213f;
-  --color-muted: #60708b;
-  --color-brand: #2563eb;
-  --color-brand-dark: #1d4ed8;
+  --color-ink: #111936;
+  --color-muted: #52617a;
+  --color-brand: #4338ca;
+  --color-brand-dark: #362ca6;
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -13,4 +13,103 @@
   html { scroll-behavior: smooth; }
   body { @apply m-0 bg-white font-sans text-slate-700 antialiased; }
   button, a { -webkit-tap-highlight-color: transparent; }
+  :where(a, button):focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+.site-container {
+  width: min(100% - clamp(2.25rem, 7vw, 7rem), 76rem);
+  margin-inline: auto;
+}
+
+.brand-backdrop {
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 87% 22%, #30276c 0%, transparent 58%),
+    linear-gradient(130deg, #101329, #141b36 67%, #122b41);
+}
+
+.site-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: .65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .7rem;
+  font-size: .875rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.site-button-brand { background: var(--color-brand); color: #fff; }
+.site-button-brand:hover { background: var(--color-brand-dark); }
+.site-button-cyan { background: #a5f3fc; color: #13233a; }
+.site-button-cyan:hover { background: #d3faff; }
+.site-button-outline { background: #ffffff08; color: #fff; border-color: #8e96ba; }
+.site-button-outline:hover { background: #ffffff1c; border-color: #c1caec; }
+.brand-backdrop :where(a, button):focus-visible { outline-color: #a5f3fc; }
+
+.public-nav { display: flex; align-items: center; justify-content: space-between; min-height: 4.4rem; gap: 1rem; }
+.public-menu, .public-links, .public-actions { display: flex; align-items: center; gap: .3rem; }
+.public-menu { display: none; }
+.nav-toggle { display: inline-grid; place-items: center; min-height: 2.75rem; min-width: 2.75rem; }
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  white-space: nowrap;
+  padding: .65rem .7rem;
+  border-radius: .65rem;
+  color: var(--color-muted);
+  font-size: .875rem;
+  font-weight: 650;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.nav-link svg { color: var(--color-brand); }
+.nav-link:hover, .nav-link[aria-current="page"] { color: var(--color-brand); background: #eef0ff; }
+.public-menu.is-open {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .65rem;
+  max-height: calc(100dvh - 4.4rem);
+  overflow-y: auto;
+  padding: .8rem max(1.125rem, 3.5vw) 1rem;
+  border-block: 1px solid #e0e7ff;
+  background: #fff;
+  box-shadow: 0 15px 30px #11193615;
+  animation: navigation-enter 160ms ease both;
+}
+.public-menu.is-open .public-links { align-items: stretch; flex-direction: column; }
+.public-menu.is-open .public-actions { flex-wrap: wrap; }
+.student-header { position: relative; z-index: 20; }
+@keyframes navigation-enter { from { opacity: 0; transform: translateY(-.25rem); } }
+
+@media (min-width: 64rem) {
+  .site-header:not(.student-header) .public-menu { display: flex; position: static; flex: 1; justify-content: space-between; padding: 0; border: 0; box-shadow: none; overflow: visible; animation: none; }
+  .site-header:not(.student-header) .public-menu .public-links { flex-direction: row; margin-inline: auto; }
+  .site-header:not(.student-header) .nav-toggle { display: none; }
+}
+
+@media (min-width: 80rem) {
+  .student-header .public-menu { display: flex; position: static; flex-direction: row; align-items: center; padding: 0; border: 0; box-shadow: none; overflow: visible; animation: none; }
+  .student-header .public-menu .public-links { flex-direction: row; }
+  .student-header .nav-toggle { display: none; }
+  .student-header .nav-link { padding-inline: .35rem; font-size: .8125rem; }
+  .student-header .public-nav { max-width: 90rem; }
+  .student-header .public-menu .public-links { flex-wrap: wrap; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-menu.is-open { animation: none; }
+  .nav-link, .site-button { transition: none; }
 }

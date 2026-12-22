@@ -1,0 +1,65 @@
+.yp-panel {
+  background:
+    radial-gradient(ellipse at 50% 40%, #164864 0%, transparent 58%),
+    linear-gradient(125deg, #0a1835, #101933 72%, #142858);
+  border-radius: 1.3rem;
+  color: white;
+  padding: clamp(1rem, 3vw, 2.25rem);
+}
+.yp-voice {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  position: relative;
+  margin: 2rem auto;
+}
+.yp-voice b {
+  font: bold 24px system-ui;
+  letter-spacing: -2px;
+  color: #defdf9;
+}
+.yp-voice i {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #5df4d5;
+  border-radius: 38% 62% 60% 40%;
+  box-shadow: 0 0 20px #4ee9ce3d;
+  transform: rotate(var(--angle, 0deg));
+}
+.yp-voice i:nth-child(2) {
+  --angle: 120deg;
+  border-color: #69a8ff;
+}
+.yp-voice i:nth-child(3) {
+  --angle: 240deg;
+  border-color: #bfafff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yp-panel[data-pulse='listening'] i {
+    animation: yp-spin 7s linear infinite;
+  }
+  .yp-panel[data-pulse='speaking'] i {
+    animation: yp-talk 0.6s ease-in-out infinite alternate;
+  }
+  .yp-panel[data-pulse='thinking'] i {
+    animation: yp-spin 1.8s linear infinite reverse;
+    border-style: dashed;
+  }
+  .yp-panel .yp-voice i:nth-child(2) {
+    animation-delay: -0.24s;
+  }
+  .yp-panel .yp-voice i:nth-child(3) {
+    animation-delay: -0.38s;
+  }
+}
+@keyframes yp-spin {
+  to {
+    transform: rotate(calc(360deg + var(--angle, 0deg)));
+  }
+}
+@keyframes yp-talk {
+  to {
+    transform: rotate(calc(35deg + var(--angle, 0deg))) scale(1.18);
+  }
+}

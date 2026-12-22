@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.arena-accepted
+supabase/seeds/arena-review-v2.json

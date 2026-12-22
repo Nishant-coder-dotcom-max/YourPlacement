@@ -1,3 +1,4 @@
+import {useAuth} from '../auth/useAuth'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '../../components/ui/Button'
 import { supabase } from '../../lib/supabase'
@@ -26,7 +27,8 @@ export function CodingPractice({ batch, topic, question }: { batch: string; topi
 }
 
 function CodingEditor({ batch, topic, question }: { batch: string; topic: string; question: string }) {
-  const [source, setSource] = useState('')
+  const draftKey=['yp.legacy',useAuth().session?.user.id,batch,topic,question].join('.')
+  const [source,setSource]=useState(()=>sessionStorage.getItem(draftKey)??'')
   const [submission, setSubmission] = useState<Submission>()
   const [sending, setSending] = useState(false)
   const [sequence, setSequence] = useState(0)
@@ -75,6 +77,7 @@ function CodingEditor({ batch, topic, question }: { batch: string; topic: string
         setSubmitError(error.message)
         return
       }
+      if(sessionStorage.getItem(draftKey)===source)sessionStorage.removeItem(draftKey)
       request.current = null
       setSubmission({ id: String(data), status: 'queued', available: true })
       setSequence((value) => value + 1)
@@ -89,7 +92,7 @@ function CodingEditor({ batch, topic, question }: { batch: string; topic: string
     <label className="grid gap-1 text-sm font-semibold">
       JavaScript solution
       <textarea className="w-full rounded-md border bg-white p-2 font-mono text-sm" rows={8} spellCheck={false}
-        autoCapitalize="off" maxLength={16384} required value={source} onChange={(event) => setSource(event.target.value)} />
+        autoCapitalize="off" maxLength={16384} required value={source} onChange={(event) => {setSource(event.target.value);sessionStorage.setItem(draftKey,event.target.value)}} />
     </label>
     <p className="text-sm text-muted">Read test input from standard input and print the expected output to standard output.</p>
     {!submission && !readError && <p role="status" className="text-sm">Checking runner availability…</p>}

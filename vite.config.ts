@@ -23,10 +23,17 @@ export default defineConfig(({ mode }) => {
 
   // Vite exposes every VITE_ variable to client code.
   for (const name of new Set([...Object.keys(environment), ...Object.keys(process.env)])) {
-    if (/^VITE_.*(?:SERVICE_ROLE|SECRET|PRIVATE_KEY)/i.test(name)) {
+    if (/^VITE_.*(?:GEMINI|INTERVIEW_SERVICE|SERVICE_ROLE|SECRET|PRIVATE_KEY|DATABASE_URL|JUDGE|CODING_|ARENA_)/i.test(name)) {
       throw new Error('Remove server credentials from VITE_ environment variables.')
     }
   }
 
-  return { plugins: [react(), tailwindcss()] }
+  return {
+    // Keep the Supabase SDK cacheable across UI-only releases.
+    build: {
+      rolldownOptions: {
+        output: { codeSplitting: { groups: [{ name: 'supabase', test: /[\\/]node_modules[\\/]@supabase[\\/]/ }] } },
+      },
+    },
+    worker: { format: 'es' }, server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/supabase/seeds/**', '**/supabase/migrations/**', '**/tests/**', '**/.arena-accepted'] }, proxy: { '/interview-api': { target: 'http://127.0.0.1:8787', ws: true } } }, plugins: [react(), tailwindcss()] }
 })

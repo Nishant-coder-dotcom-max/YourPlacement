@@ -1,0 +1,1037 @@
+[
+  {
+    "title": "Shift ledger",
+    "statement": "Each shift earns three times its recorded value minus two. Find the combined earnings.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Easy",
+    "topic": "Arithmetic",
+    "tags": [
+      "arithmetic"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 10,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "20",
+        "explanation": "The sum is 10. Triple it and deduct 10."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "22"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "-3"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "-2"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "-59"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "40"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "-10"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "306"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "-304"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "-200"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)ans+=3*a[i]-2;\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)ans+=3*a[i]-2;\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n;i++)ans+=3*a[i]-2;\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n;i++)ans+=3*a[i]-2;\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(3*sum(a)-2*len(a))"
+    }
+  },
+  {
+    "title": "Above the gate",
+    "statement": "Count readings strictly larger than the first reading.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Easy",
+    "topic": "Conditions",
+    "tags": [
+      "conditions"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 10,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "0",
+        "explanation": "No reading exceeds 3."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "1"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "3"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "0"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "2"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "0"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "1"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "0"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "2"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "50"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)if(a[i]>a[0])ans++;\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)if(a[i]>a[0])ans++;\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n;i++)if(a[i]>a[0])ans++;\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n;i++)if(a[i]>a[0])ans++;\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(sum(x>a[0] for x in a))"
+    }
+  },
+  {
+    "title": "Alternating tolls",
+    "statement": "Starting with plus, alternate addition and subtraction across the readings.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Easy",
+    "topic": "Loops",
+    "tags": [
+      "loops"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 10,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "4",
+        "explanation": "3 − 1 + 3 − 2 + 1 equals 4."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "6"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "-3"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "0"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "3"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "0"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "6"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "300"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "-498"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "-10000"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)ans+=(i%2==0?a[i]:-a[i]);\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)ans+=(i%2==0?a[i]:-a[i]);\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n;i++)ans+=(i%2==0?a[i]:-a[i]);\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n;i++)ans+=(i%2==0?a[i]:-a[i]);\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(sum(a[::2])-sum(a[1::2]))"
+    }
+  },
+  {
+    "title": "Last beacon",
+    "statement": "Return the last zero-based index of the maximum reading.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Easy",
+    "topic": "Searching",
+    "tags": [
+      "searching"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 10,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "2",
+        "explanation": "3 last occurs at index 2."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "3"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "5"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "0"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "2"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "3"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "2"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "2"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "3"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "99"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)if(a[i]>=a[ans])ans=i;\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)if(a[i]>=a[ans])ans=i;\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n;i++)if(a[i]>=a[ans])ans=i;\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n;i++)if(a[i]>=a[ans])ans=i;\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(len(a)-1-a[::-1].index(max(a)))"
+    }
+  },
+  {
+    "title": "Mirror repairs",
+    "statement": "Find the minimum number of digit substitutions that make the string a palindrome.",
+    "input": "One string of decimal digits, including any leading zeros.",
+    "output": "Print one integer.",
+    "constraints": "1 to 100 digits",
+    "difficulty": "Easy",
+    "topic": "Strings",
+    "tags": [
+      "strings"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 10,
+    "samples": [
+      {
+        "input": "1221",
+        "expected": "0",
+        "explanation": "Both pairs already match."
+      },
+      {
+        "input": "001100",
+        "expected": "0"
+      },
+      {
+        "input": "1233219",
+        "expected": "3"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "0",
+        "expected": "0"
+      },
+      {
+        "input": "123",
+        "expected": "1"
+      },
+      {
+        "input": "01001",
+        "expected": "2"
+      },
+      {
+        "input": "9999",
+        "expected": "0"
+      },
+      {
+        "input": "001",
+        "expected": "1"
+      },
+      {
+        "input": "0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101",
+        "expected": "50"
+      },
+      {
+        "input": "0123443210012344321001234432100123443210012344321001234432100123443210012344321001234432100123443210",
+        "expected": "0"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nchar s[101];scanf(\"%100s\",s);int n=strlen(s),a[100];for(int i=0;i<n;i++)a[i]=s[i]-48;\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n/2;i++)if(a[i]!=a[n-1-i])ans++;\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nchar s[101];scanf(\"%100s\",s);int n=strlen(s),a[100];for(int i=0;i<n;i++)a[i]=s[i]-48;\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n/2;i++)if(a[i]!=a[n-1-i])ans++;\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nString s=sc.next(); int n=s.length(); int[] a=new int[n];for(int i=0;i<n;i++)a[i]=s.charAt(i)-48;\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n/2;i++)if(a[i]!=a[n-1-i])ans++;\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet a=tokens[0].split(\"\").map(Number),n=a.length;\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n/2;i++)if(a[i]!=a[n-1-i])ans++;\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().strip()))\nprint(sum(x!=y for x,y in zip(a,a[::-1]))//2)"
+    }
+  },
+  {
+    "title": "Repeat receipts",
+    "statement": "Count equal pairs of indices i < j.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Medium",
+    "topic": "Hashing",
+    "tags": [
+      "hashing"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 20,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "2",
+        "explanation": "The two 3s and two 1s give two pairs."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "1"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "2"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "0"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "1"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "6"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "0"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "2"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "2"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "2450"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)ans+=b[a[i]+100]++;\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)ans+=b[a[i]+100]++;\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n;i++)ans+=b[a[i]+100]++;\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n;i++)ans+=b[a[i]+100]++;\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(sum(v*(v-1)//2 for v in Counter(a).values()))"
+    }
+  },
+  {
+    "title": "Lower dispatch median",
+    "statement": "Sort in increasing order and report the lower middle value for even lengths, or the middle value otherwise.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Medium",
+    "topic": "Sorting",
+    "tags": [
+      "sorting"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 20,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "2",
+        "explanation": "The ordered values are 1 1 2 3 3."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "4"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "0"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "0"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "-5"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "4"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "0"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "3"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "-99"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "-100"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)for(int j=0;j<i;j++)if(a[j]>a[i]){int t=a[i];a[i]=a[j];a[j]=t;}ans=a[(n-1)/2];\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)for(int j=0;j<i;j++)if(a[j]>a[i]){int t=a[i];a[i]=a[j];a[j]=t;}ans=a[(n-1)/2];\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n;i++)for(int j=0;j<i;j++)if(a[j]>a[i]){int t=a[i];a[i]=a[j];a[j]=t;}ans=a[(n-1)/2];\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n;i++)for(let j=0;j<i;j++)if(a[j]>a[i]){let t=a[i];a[i]=a[j];a[j]=t;}ans=a[Math.floor((n-1)/2)];\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(sorted(a)[(len(a)-1)//2])"
+    }
+  },
+  {
+    "title": "Reserve battery",
+    "statement": "Find the smallest nonnegative starting charge such that applying the changes in order never makes the charge negative.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Medium",
+    "topic": "Prefix sums",
+    "tags": [
+      "prefix sums"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 20,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "0",
+        "explanation": "All changes are positive."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "3"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "0"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "0"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "17"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "0"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "0"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "0"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "99"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "100"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nint s=0;for(int i=0;i<n;i++){s+=a[i];if(-s>ans)ans=-s;}\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nint s=0;for(int i=0;i<n;i++){s+=a[i];if(-s>ans)ans=-s;}\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nint s=0;for(int i=0;i<n;i++){s+=a[i];if(-s>ans)ans=-s;}\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nlet s=0;for(let i=0;i<n;i++){s+=a[i];if(-s>ans)ans=-s;}\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(max(0,-min(accumulate(a))))"
+    }
+  },
+  {
+    "title": "Badge streak",
+    "statement": "Report the longest contiguous strictly increasing streak.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Medium",
+    "topic": "Arrays",
+    "tags": [
+      "arrays"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 20,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "2",
+        "explanation": "The streak 1 3 has length two."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "3"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "4"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "1"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "2"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "1"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "2"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "2"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "2"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "2"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nint k=0;for(int i=0;i<n;i++){if(i>0&&a[i]<=a[i-1])k=0;k++;if(k>ans)ans=k;}\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nint k=0;for(int i=0;i<n;i++){if(i>0&&a[i]<=a[i-1])k=0;k++;if(k>ans)ans=k;}\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nint k=0;for(int i=0;i<n;i++){if(i>0&&a[i]<=a[i-1])k=0;k++;if(k>ans)ans=k;}\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nlet k=0;for(let i=0;i<n;i++){if(i>0&&a[i]<=a[i-1])k=0;k++;if(k>ans)ans=k;}\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(max(j-i for i in range(len(a)) for j in range(i+1,len(a)+1) if all(a[k]<a[k+1] for k in range(i,j-1))))"
+    }
+  },
+  {
+    "title": "Queue crossings",
+    "statement": "Count pairs i < j where reading i exceeds reading j.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Medium",
+    "topic": "Sorting",
+    "tags": [
+      "sorting"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 20,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "6",
+        "explanation": "The first 3 contributes three, the next 3 two, and 2 one."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "1"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "3"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "0"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "3"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "0"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "6"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "7"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "5"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "1225"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)for(int j=0;j<i;j++)if(a[j]>a[i])ans++;\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++)for(int j=0;j<i;j++)if(a[j]>a[i])ans++;\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n;i++)for(int j=0;j<i;j++)if(a[j]>a[i])ans++;\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n;i++)for(let j=0;j<i;j++)if(a[j]>a[i])ans++;\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(sum(x>y for i,x in enumerate(a) for y in a[i+1:]))"
+    }
+  },
+  {
+    "title": "Digit cancellations",
+    "statement": "Scan left to right. If a digit matches the last retained digit, erase that retained digit and discard the new one. Otherwise retain the new digit. Report the final length.",
+    "input": "One string of decimal digits, including any leading zeros.",
+    "output": "Print one integer.",
+    "constraints": "1 to 100 digits",
+    "difficulty": "Medium",
+    "topic": "Stacks",
+    "tags": [
+      "stacks"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 20,
+    "samples": [
+      {
+        "input": "1221",
+        "expected": "0",
+        "explanation": "The 2s cancel, then the 1s cancel."
+      },
+      {
+        "input": "001100",
+        "expected": "0"
+      },
+      {
+        "input": "1233219",
+        "expected": "1"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "0",
+        "expected": "1"
+      },
+      {
+        "input": "123",
+        "expected": "3"
+      },
+      {
+        "input": "01001",
+        "expected": "1"
+      },
+      {
+        "input": "9999",
+        "expected": "0"
+      },
+      {
+        "input": "001",
+        "expected": "1"
+      },
+      {
+        "input": "0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101",
+        "expected": "100"
+      },
+      {
+        "input": "0123443210012344321001234432100123443210012344321001234432100123443210012344321001234432100123443210",
+        "expected": "0"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nchar s[101];scanf(\"%100s\",s);int n=strlen(s),a[100];for(int i=0;i<n;i++)a[i]=s[i]-48;\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++){if(ans>0&&b[ans-1]==a[i])ans--;else b[ans++]=a[i];}\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nchar s[101];scanf(\"%100s\",s);int n=strlen(s),a[100];for(int i=0;i<n;i++)a[i]=s[i]-48;\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++){if(ans>0&&b[ans-1]==a[i])ans--;else b[ans++]=a[i];}\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nString s=sc.next(); int n=s.length(); int[] a=new int[n];for(int i=0;i<n;i++)a[i]=s.charAt(i)-48;\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n;i++){if(ans>0&&b[ans-1]==a[i])ans--;else b[ans++]=a[i];}\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet a=tokens[0].split(\"\").map(Number),n=a.length;\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n;i++){if(ans>0&&b[ans-1]==a[i])ans--;else b[ans++]=a[i];}\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().strip()))\nprint(__import__(\"functools\").reduce(lambda s,x:s[:-1] if s and s[-1]==x else s+[x],a,[]).__len__())"
+    }
+  },
+  {
+    "title": "Balanced cargo",
+    "statement": "Return the maximum length of a nonempty contiguous segment with sum zero, or zero if absent.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Hard",
+    "topic": "Subarrays",
+    "tags": [
+      "subarrays"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 30,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "0",
+        "explanation": "All values are positive."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "0"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "4"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "1"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "0"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "0"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "5"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "3"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "2"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "100"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++){int s=0;for(int j=i;j<n;j++){s+=a[j];if(s==0&&j-i+1>ans)ans=j-i+1;}}\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++){int s=0;for(int j=i;j<n;j++){s+=a[j];if(s==0&&j-i+1>ans)ans=j-i+1;}}\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n;i++){int s=0;for(int j=i;j<n;j++){s+=a[j];if(s==0&&j-i+1>ans)ans=j-i+1;}}\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n;i++){let s=0;for(let j=i;j<n;j++){s+=a[j];if(s==0&&j-i+1>ans)ans=j-i+1;}}\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(max([0]+[j-i for i in range(len(a)) for j in range(i+1,len(a)+1) if sum(a[i:j])==0]))"
+    }
+  },
+  {
+    "title": "Quiet transmitter",
+    "statement": "Select nonadjacent readings to maximize their sum. You may select none.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Hard",
+    "topic": "Dynamic programming",
+    "tags": [
+      "dynamic programming"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 30,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "7",
+        "explanation": "Select indices 0, 2 and 4."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "13"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "3"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "0"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "0"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "8"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "3"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "203"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "200"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "5000"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nint prev=0;for(int i=0;i<n;i++){int t=ans;if(prev+a[i]>ans)ans=prev+a[i];prev=t;}\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nint prev=0;for(int i=0;i<n;i++){int t=ans;if(prev+a[i]>ans)ans=prev+a[i];prev=t;}\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nint prev=0;for(int i=0;i<n;i++){int t=ans;if(prev+a[i]>ans)ans=prev+a[i];prev=t;}\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nlet prev=0;for(let i=0;i<n;i++){let t=ans;if(prev+a[i]>ans)ans=prev+a[i];prev=t;}\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(__import__(\"functools\").reduce(lambda p,x:(p[1],max(p[1],p[0]+x)),a,(0,0))[1])"
+    }
+  },
+  {
+    "title": "Distinct window",
+    "statement": "Find the length of the longest contiguous segment with no repeated value.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Hard",
+    "topic": "Hashing",
+    "tags": [
+      "hashing"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 30,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "3",
+        "explanation": "1 3 2 is a valid length-three segment."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "3"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "4"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "1"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "2"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "1"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "5"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "4"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "3"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "2"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nint left=0;for(int i=0;i<n;i++){int k=a[i]+100;if(b[k]>left)left=b[k];b[k]=i+1;if(i-left+1>ans)ans=i-left+1;}\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nint left=0;for(int i=0;i<n;i++){int k=a[i]+100;if(b[k]>left)left=b[k];b[k]=i+1;if(i-left+1>ans)ans=i-left+1;}\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nint left=0;for(int i=0;i<n;i++){int k=a[i]+100;if(b[k]>left)left=b[k];b[k]=i+1;if(i-left+1>ans)ans=i-left+1;}\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nlet left=0;for(let i=0;i<n;i++){let k=a[i]+100;if(b[k]>left)left=b[k];b[k]=i+1;if(i-left+1>ans)ans=i-left+1;}\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint(max(j-i for i in range(len(a)) for j in range(i+1,len(a)+1) if len(set(a[i:j]))==j-i))"
+    }
+  },
+  {
+    "title": "Promotion ladder",
+    "statement": "Find the maximum number of strictly increasing readings selectable in order. Gaps are allowed.",
+    "input": "An integer n followed by n space-separated integers in order.",
+    "output": "Print one integer.",
+    "constraints": "1 ≤ n ≤ 100, each value between −100 and 100 inclusive.",
+    "difficulty": "Hard",
+    "topic": "Dynamic programming",
+    "tags": [
+      "dynamic programming"
+    ],
+    "seconds": 4,
+    "memory": 512,
+    "marks": 30,
+    "samples": [
+      {
+        "input": "5\n3 1 3 2 1",
+        "expected": "2",
+        "explanation": "1 then 2 is one optimal ladder."
+      },
+      {
+        "input": "4\n4 -7 4 9",
+        "expected": "3"
+      },
+      {
+        "input": "6\n0 1 -1 0 1 2",
+        "expected": "4"
+      }
+    ],
+    "hidden": [
+      {
+        "input": "1\n0",
+        "expected": "1"
+      },
+      {
+        "input": "4\n-5 -2 -2 -8",
+        "expected": "2"
+      },
+      {
+        "input": "4\n4 4 4 4",
+        "expected": "1"
+      },
+      {
+        "input": "5\n1 -1 2 -2 0",
+        "expected": "2"
+      },
+      {
+        "input": "6\n100 -100 100 0 3 3",
+        "expected": "3"
+      },
+      {
+        "input": "5\n-99 100 -99 100 -100",
+        "expected": "2"
+      },
+      {
+        "input": "100\n-100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100 -100 100",
+        "expected": "2"
+      }
+    ],
+    "links": [],
+    "starters": {},
+    "references": {
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++){b[i]=1;for(int j=0;j<i;j++)if(a[j]<a[i]&&b[j]>=b[i])b[i]=b[j]+1;if(b[i]>ans)ans=b[i];}\nprintf(\"%d\\n\",ans);return 0;}",
+      "cpp": "#include <stdio.h>\n#include <string.h>\nint main(void){\nint n,a[100];scanf(\"%d\",&n);for(int i=0;i<n;i++)scanf(\"%d\",&a[i]);\nint b[201]={0};\nint ans=0;\nfor(int i=0;i<n;i++){b[i]=1;for(int j=0;j<i;j++)if(a[j]<a[i]&&b[j]>=b[i])b[i]=b[j]+1;if(b[i]>ans)ans=b[i];}\nprintf(\"%d\\n\",ans);return 0;}",
+      "java": "import java.util.*; public class Main {public static void main(String[] args){ Scanner sc=new Scanner(System.in);\nint n=sc.nextInt();int[] a=new int[n];for(int i=0;i<n;i++)a[i]=sc.nextInt();\nint[] b=new int[201];\nint ans=0;\nfor(int i=0;i<n;i++){b[i]=1;for(int j=0;j<i;j++)if(a[j]<a[i]&&b[j]>=b[i])b[i]=b[j]+1;if(b[i]>ans)ans=b[i];}\nSystem.out.println(ans);}}",
+      "javascript": "const tokens=require(\"fs\").readFileSync(0,\"utf8\").trim().split(/\\s+/);let pos=0;\nlet n=+tokens[pos++],a=tokens.slice(pos).map(Number);\nlet b=Array(201).fill(0);\nlet ans=0;\nfor(let i=0;i<n;i++){b[i]=1;for(let j=0;j<i;j++)if(a[j]<a[i]&&b[j]>=b[i])b[i]=b[j]+1;if(b[i]>ans)ans=b[i];}\nconsole.log(ans);",
+      "python": "from itertools import accumulate\nfrom collections import Counter\nimport sys\na=list(map(int,sys.stdin.read().split()))[1:]\nprint((lambda b:max([b.append(1+max([0]+[b[j] for j in range(i) if a[j]<x])) or b[-1] for i,x in enumerate(a)]))([]))"
+    }
+  }
+]

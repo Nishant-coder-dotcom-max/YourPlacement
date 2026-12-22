@@ -1,51 +1,47 @@
-export type InterviewRound = 'technical' | 'hr' | 'managerial' | 'mixed'
-
-/** An opaque reference issued by a future private resume service. */
-export type InterviewResume = { id: string }
-
-export type InterviewRequest = {
-  round: InterviewRound
-  role: string
-  companyId?: string
-  resume?: InterviewResume
-}
-
-export type InterviewSession = {
-  id: string
-  request: InterviewRequest
-  status: 'scheduled' | 'active' | 'completed' | 'failed'
-  createdAt: string
-}
-
-export type InterviewTurn = {
-  id: string
-  speaker: 'interviewer' | 'student'
-  text: string
-  offsetMs: number
-}
-
-export type InterviewFeedback = {
+﻿export type Turn = { speaker: 'student' | 'interviewer'; text: string }
+export type Feedback = {
+  rubric: string
+  score: number
   summary: string
-  dimensions: { name: string; score: number; maxScore: number; notes: string }[]
+  dimensions: { name: string; score: number; evidence: string; improvement: string }[]
   nextSteps: string[]
 }
-
-export type InterviewResult = {
-  session: InterviewSession
-  transcript: InterviewTurn[]
-  feedback?: InterviewFeedback
+export type Entry = {
+  id: string
+  started_at: string
+  expires_at: string
+  context: { role: string; company: string; stage: string; topics: string }
+  turns: Turn[]
+  status: string
+  report: Feedback | null
 }
-
-/** Implementations receive the authenticated student from the session, never from a browser-supplied owner ID. */
-export interface InterviewService {
-  create(request: InterviewRequest, signal?: AbortSignal): Promise<InterviewSession>
-  result(sessionId: string, signal?: AbortSignal): Promise<InterviewResult>
-  list(cursor?: string, signal?: AbortSignal): Promise<{ sessions: InterviewSession[]; nextCursor?: string }>
+export type Availability = { minutes: number; daily: number; voice: boolean; text: boolean; notice?: string }
+export type Setup = Record<string, string | number | boolean> & {
+  mode: string
+  minutes: number
+  role: string
+  company: string
+  stage: string
+  topics: string
+  language: string
 }
-
-export interface InterviewConversation {
-  turns: AsyncIterable<InterviewTurn>
-  sendAudio(frame: Uint8Array): Promise<void>
-  finish(): Promise<void>
-  close(): void
+export type EventData = {
+  resumeToken?: string
+  serverNow?: number
+  coding?: boolean
+  focus?: string
+  started?: boolean
+  expires?: string
+  stopping?: boolean
+  done?: boolean
+  message?: string
+  report?: Feedback
+  thinking?: boolean
+  listening?: boolean
+  warning?: string
+  retry?: string
+  interrupt?: boolean
+  speaker?: Turn['speaker']
+  text?: string
+  merge?: boolean
 }

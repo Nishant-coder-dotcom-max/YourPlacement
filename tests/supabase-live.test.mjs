@@ -128,6 +128,7 @@ test('real Auth, SMTP, PostgREST, browser registration, admin workflows, assessm
     const confirmation = await emailLink(email)
     await page.goto(confirmation.href)
     await page.waitForURL(app + '/dashboard')
+    await page.getByRole('dialog').getByRole('button',{name:'Maybe Later'}).click()
     await page.reload()
     await page.getByRole('heading', { name: /^Welcome/ }).waitFor()
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
@@ -139,6 +140,13 @@ test('real Auth, SMTP, PostgREST, browser registration, admin workflows, assessm
     }), true)
 
     const identity = data(await student.auth.signInWithPassword({ email, password }), 'Confirmed student login').user.id
+    assert.equal(await page.getByRole('dialog').count(),0)
+    const initial=data(await student.rpc('my_membership'),'Read plans')
+    assert.deepEqual(initial.history,[])
+    const plan=initial.plans.find(p=>p.code==='elite')
+    assert.equal(plan.price,0)
+    assert.match((await student.rpc('open_batch',{batch:batch.id})).error.message,/enrollment_required/)
+    data(await student.rpc('enroll_plan',{plan:plan.id,expected_revision:plan.revision}),'Explicit Elite enrollment')
     assert.ok((await student.rpc('admin_overview')).error)
     assert.ok((await student.from('mock_assessments').insert({ title: 'disallowed', duration_minutes: 1 })).error)
     data(await admin.from('enrollments').insert({ student_id: identity, batch_id: batch.id }), 'Admin enroll student')

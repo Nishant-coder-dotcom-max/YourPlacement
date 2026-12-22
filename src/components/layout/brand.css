@@ -1,0 +1,23 @@
+﻿.brand-tagline {
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.brand-tagline-pair, .brand-tagline-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.brand-tagline-gold { color: #866014; }
+.brand-tagline-on-dark .brand-tagline-gold { color: #efcb7a; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-tagline-phrase { animation: brand-tagline-reveal 340ms ease-out both; }
+  .brand-tagline-phrase + .brand-tagline-phrase { animation-delay: 60ms; }
+  .brand-tagline-pair + .brand-tagline-pair .brand-tagline-phrase { animation-delay: 120ms; }
+  .brand-tagline-pair + .brand-tagline-pair .brand-tagline-phrase + .brand-tagline-phrase { animation-delay: 180ms; }
+}
+
+@keyframes brand-tagline-reveal {
+  from { opacity: .55; transform: translateY(2px); }
+}

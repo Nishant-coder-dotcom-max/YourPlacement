@@ -1,5 +1,28 @@
+﻿import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
-import { ArrowLeft, GraduationCap } from 'lucide-react'
-import { Link } from 'react-router-dom'
-type AuthLayoutProps = { title: string; description: string; children: ReactNode }
-export function AuthLayout({ title, description, children }: AuthLayoutProps) { return <main className="grid min-h-screen bg-slate-50 lg:grid-cols-[1.05fr_0.95fr]"><section className="hidden bg-ink p-12 text-white lg:flex lg:flex-col"><Link to="/" className="flex items-center gap-2 text-lg font-bold"><span className="grid size-8 place-items-center rounded-lg bg-brand text-sm font-extrabold">P</span>PlacementGuide</Link><div className="my-auto max-w-md"><span className="grid size-12 place-items-center rounded-xl bg-white/10 text-blue-200"><GraduationCap size={25} /></span><p className="mt-7 text-4xl font-bold tracking-tight">Your career deserves a focused plan.</p><p className="mt-5 leading-7 text-slate-300">Build the skills, practice under realistic conditions, and approach campus placements with confidence.</p></div><p className="text-sm text-slate-400">Your Career. Your Preparation. Your Placement.</p></section><section className="flex items-center justify-center px-5 py-12"><div className="w-full max-w-md"><Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-brand lg:hidden"><ArrowLeft size={16} /> Back to home</Link><div className="mt-10 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8 lg:mt-0"><Link to="/" className="hidden items-center gap-2 text-lg font-bold text-ink lg:flex"><span className="grid size-7 place-items-center rounded-md bg-brand text-xs font-extrabold text-white">P</span>PlacementGuide</Link><h1 className="mt-7 text-2xl font-bold tracking-tight text-ink">{title}</h1>{description && <p className="mt-2 text-sm leading-6 text-muted">{description}</p>}{children}</div></div></section></main> }
+import { Brand, BrandTagline } from '../layout/Brand'
+
+type AuthLayoutProps = { title: string; description?: string; children: ReactNode }
+
+export function AuthLayout({ title, description, children }: AuthLayoutProps) {
+  return <main className="grid min-h-screen bg-slate-50 lg:grid-cols-2">
+    <section className="brand-backdrop hidden flex-col p-12 text-white lg:flex xl:p-16">
+      <Link to="/" className="self-start"><Brand onDark /></Link>
+      <div className="my-auto max-w-lg py-12">
+        <p className="text-sm font-semibold text-cyan-200">Placement preparation</p>
+        <p className="mt-4 text-5xl leading-tight font-extrabold tracking-tight">Make practice your advantage.</p>
+        <BrandTagline onDark className="mt-5 text-indigo-100" />
+      </div>
+    </section>
+    <section className="flex items-center justify-center px-4 py-10 sm:px-8">
+      <div className="w-full max-w-md">
+        <div className="rounded-3xl border border-indigo-100 bg-white p-5 shadow-lg shadow-indigo-950/5 sm:p-9">
+          <Link to="/" className="inline-flex lg:hidden"><Brand /></Link>
+          <h1 className="mt-7 text-3xl font-bold tracking-tight text-ink lg:mt-0">{title}</h1>
+          {description && <p className="mt-2 text-sm leading-6 text-muted">{description}</p>}
+          {children}
+        </div>
+      </div>
+    </section>
+  </main>
+}
